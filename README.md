@@ -3,7 +3,7 @@
 A multi-page recipe website built with Next.js, TypeScript and Tailwind CSS. Data: DummyJSON.
 
 Author: Kersy Merissa
-Live site: ADD LINK
+Live site: https://igikoni-next.onrender.com
 
 ## Run locally
     npm install
