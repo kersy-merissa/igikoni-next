@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Igikoni
 
-## Getting Started
+A multi-page recipe website built with Next.js, TypeScript and Tailwind CSS. Data: DummyJSON.
 
-First, run the development server:
+Author: Kersy Merissa
+Live site: ADD LINK
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Run locally
+    npm install
+    npm run dev                  # http://localhost:3000
+    npm run build && npm start   # production
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Route map
+| Route | Build output | Why |
+|---|---|---|
+| / | Static, refreshed hourly | cached fetch |
+| /about | Static | no data |
+| /favourites | Static | data is loaded in the browser |
+| /recipes | Dynamic | reads searchParams |
+| /recipes/[id] | SSG | generateStaticParams (first 30) |
+| /tags/[tag] | Dynamic | no generateStaticParams |
+| /meals/[type] | Dynamic | no generateStaticParams |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Client components
+| File | Why |
+|---|---|
+| NavLinks.tsx | usePathname for the active link |
+| FavouriteButton.tsx | click and localStorage |
+| FavouritesList.tsx | reads localStorage, then fetches in the browser |
+| SearchBox.tsx | router.push on submit |
+| ServingsCalculator.tsx | state for + and - |
+| error.tsx | error boundaries must be client components |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Favourites
+Only ids are saved in localStorage. The favourites page fetches each recipe from
+DummyJSON in the browser, so no Route Handler is needed.
