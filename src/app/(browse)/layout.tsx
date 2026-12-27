@@ -5,7 +5,7 @@ const MEALS = ["breakfast", "lunch", "dinner", "snack", "dessert"];
 const chip = "block whitespace-nowrap rounded-full border border-stone-300 px-3 py-1 text-sm capitalize hover:bg-orange-100";
 
 export default async function BrowseLayout({ children }: { children: React.ReactNode }) {
-  const tags = await getTags();
+  const tags = await getTags().catch(() => []);
 
   return (
     <div className="flex flex-col gap-8 lg:flex-row">
